@@ -1,0 +1,314 @@
+[
+    {
+        "lat": 33.3772495,
+        "lng": 74.3132332,
+        "location": "Rajouri, Jammu and Kashmir, India",
+        "incident": "Flood",
+        "severity": "High",
+        "severity_reason": "13 deaths, hundreds displaced, floodwaters inundated low-lying areas",
+        "confidence": 0.9,
+        "status": "Active",
+        "priority_tasks": [
+            "Rescue operations",
+            "Evacuation",
+            "Relief distribution"
+        ],
+        "required_agencies": [
+            "Police",
+            "Fire Department",
+            "Ambulance",
+            "NDRF",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 31.593013,
+        "lng": 78.3281417,
+        "location": "Kinnaur, Himachal Pradesh, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "Localized flooding and infrastructure damage",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Road clearance",
+            "Relief operations"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority",
+            "Police"
+        ]
+    },
+    {
+        "lat": 27.1242347,
+        "lng": 78.3695769,
+        "location": "Yamuna, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "Insufficient information to confidently classify the severity, but the article mentions higher flood risk",
+        "confidence": 0.6,
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Monitoring",
+            "Prevention"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 44.933143,
+        "lng": 7.540121,
+        "location": "None",
+        "incident": "None",
+        "severity": "Low",
+        "severity_reason": "No emergency or disruption mentioned",
+        "confidence": 1.0,
+        "status": "Unconfirmed",
+        "priority_tasks": [],
+        "required_agencies": []
+    },
+    {
+        "lat": 40.416782,
+        "lng": -3.703507,
+        "location": "Madrid, Spain",
+        "incident": "Crowd Stampede",
+        "severity": "Moderate",
+        "severity_reason": "Large crowd celebration with potential for minor injuries",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Crowd control",
+            "Medical assistance"
+        ],
+        "required_agencies": [
+            "Police",
+            "Ambulance"
+        ]
+    },
+    {
+        "lat": 30.2489634,
+        "lng": 120.2052342,
+        "location": "Hangzhou, Zhejiang, China",
+        "incident": "Storm",
+        "severity": "Low",
+        "severity_reason": "The article discusses a disaster simulation for preparedness, with no reported damage or casualties.",
+        "confidence": "High",
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Training and preparedness"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 22.1638486,
+        "lng": 82.1365923,
+        "location": "Bilaspur, Chhattisgarh, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "Insufficient information to confidently classify severity, but isolated extremely heavy rainfall forecasted",
+        "confidence": 0.6,
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Flood preparedness",
+            "Evacuation planning"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 33.7670004,
+        "lng": 74.0957143,
+        "location": "Poonch, Jammu and Kashmir, India",
+        "incident": "Flood",
+        "severity": "High",
+        "severity_reason": "Over 20 deaths and dozens missing",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Search and rescue operations",
+            "Evacuation",
+            "Medical aid"
+        ],
+        "required_agencies": [
+            "Police",
+            "Fire Department",
+            "Ambulance",
+            "NDRF"
+        ]
+    },
+    {
+        "lat": -11.5,
+        "lng": -75.0,
+        "location": "Jun\u00edn, Peru",
+        "incident": "Earthquake",
+        "severity": "High",
+        "severity_reason": "6 deaths, 21 injuries, and nearly 300 people affected",
+        "confidence": 0.9,
+        "status": "Active",
+        "priority_tasks": [
+            "Search and rescue",
+            "Medical aid",
+            "Relief operations"
+        ],
+        "required_agencies": [
+            "Police",
+            "Fire Department",
+            "Ambulance",
+            "Medical Team"
+        ]
+    },
+    {
+        "lat": 33.7670004,
+        "lng": 74.0957143,
+        "location": "Poonch, Jammu and Kashmir, India",
+        "incident": "Landslide",
+        "severity": "High",
+        "severity_reason": "Multiple deaths and missing persons",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Search and rescue operations",
+            "Relief efforts"
+        ],
+        "required_agencies": [
+            "Police",
+            "NDRF",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 27.0696859,
+        "lng": 95.0642272,
+        "location": "Charaideo, Assam, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "One death and over 57,000 people affected",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Relief efforts",
+            "Rescue operations"
+        ],
+        "required_agencies": [
+            "Army",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 39.4225192,
+        "lng": -111.714358,
+        "location": "Utah, USA",
+        "incident": "Flood",
+        "severity": "Critical",
+        "severity_reason": "Large loss of life",
+        "confidence": 0.9,
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Recovery operations",
+            "Support for surviving family members"
+        ],
+        "required_agencies": [
+            "Police",
+            "Ambulance",
+            "Medical Team"
+        ]
+    },
+    {
+        "lat": 33.6649297,
+        "lng": 75.1629584,
+        "location": "Jammu and Kashmir, India",
+        "incident": "Flood",
+        "severity": "High",
+        "severity_reason": "12 deaths reported, search and rescue efforts hindered",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Search and rescue operations",
+            "Evacuation"
+        ],
+        "required_agencies": [
+            "Police",
+            "NDRF",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 26.1805978,
+        "lng": 91.753943,
+        "location": "Guwahati, Assam, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "5 deaths and over 57,000 people affected across 7 districts",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Rescue operations",
+            "Relief distribution",
+            "Evacuation"
+        ],
+        "required_agencies": [
+            "Police",
+            "Fire Department",
+            "Ambulance",
+            "NDRF",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 35.7152254,
+        "lng": 51.4254718,
+        "location": "Western Iran",
+        "incident": "Earthquake",
+        "severity": "Moderate",
+        "severity_reason": "Insufficient information to confidently classify severity, defaulting to Moderate",
+        "confidence": 0.7,
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Assess damage",
+            "Provide medical aid"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority",
+            "Medical Team"
+        ]
+    },
+    {
+        "lat": 26.4073841,
+        "lng": 93.2551303,
+        "location": "Assam, India",
+        "incident": "Flood",
+        "severity": "Moderate",
+        "severity_reason": "Localized flooding, dozens displaced, limited infrastructure damage, relief operations but situation under control",
+        "confidence": 0.8,
+        "status": "Active",
+        "priority_tasks": [
+            "Rescue operations",
+            "Relief efforts"
+        ],
+        "required_agencies": [
+            "Army",
+            "Air Force",
+            "Disaster Management Authority"
+        ]
+    },
+    {
+        "lat": 28.6138954,
+        "lng": 77.2090057,
+        "location": "Delhi, India",
+        "incident": "Flood",
+        "severity": "Low",
+        "severity_reason": "Weather warning only, no reported deaths or major disruption",
+        "confidence": 0.8,
+        "status": "Unconfirmed",
+        "priority_tasks": [
+            "Monitoring"
+        ],
+        "required_agencies": [
+            "Disaster Management Authority"
+        ]
+    }
+]

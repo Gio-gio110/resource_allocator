@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101214">
+  <title>{% if page == 'operations' %}Evacuation & Resources{% else %}Command Centre{% endif %} · Resource Allocator</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+</head>
+<body data-page="{{ page }}">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Resource Allocator home">
+      <span class="brand-mark" aria-hidden="true">RA</span>
+      <span><strong>Resource Allocator</strong><small>Emergency operations</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="/" {% if page == 'command' %}aria-current="page"{% endif %}>Command Centre</a>
+      <a href="/operations" {% if page == 'operations' %}aria-current="page"{% endif %}>Evacuation &amp; Resources</a>
+    </nav>
+    <form class="search-form" id="search-form" role="search">
+      <label class="sr-only" for="searchx">Search a location</label>
+      <input id="searchx" type="search" placeholder="Search a location" autocomplete="off">
+      <button class="button button-secondary" id="srchbtn" type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">OPERATIONS WORKSPACE</p>
+        <h1>{% if page == 'operations' %}Evacuation &amp; Resources{% else %}Command Centre{% endif %}</h1>
+        <p class="page-description">{% if page == 'operations' %}Review incident priorities, map context, and resource readiness.{% else %}Monitor incidents, review recommendations, and coordinate a response.{% endif %}</p>
+      </div>
+      <div class="heading-actions">
+        <button id="refresh-incidents" class="button button-secondary" type="button" title="Requires GNews and Groq API keys">Refresh news</button>
+        <div class="data-status"><span class="status-dot"></span><span id="data-status">Connecting to incident data</span></div>
+      </div>
+    </section>
+
+    <section class="map-layout" aria-label="Incident map and workspace">
+      <article class="panel map-panel">
+        <div class="panel-heading map-heading">
+          <div><h2>Incident map</h2><p id="map-caption">Select a marker to inspect incident details</p></div>
+          <button id="fit-map" class="icon-button" type="button" aria-label="Fit all incidents on map" title="Fit all incidents">Fit map</button>
+        </div>
+        <div id="map" role="application" aria-label="Interactive incident map"></div>
+        <div class="map-footer">
+          <div class="severity-legend" aria-label="Severity legend">
+            <span><i class="legend-dot critical"></i>Critical</span><span><i class="legend-dot high"></i>High</span><span><i class="legend-dot moderate"></i>Moderate</span><span><i class="legend-dot low"></i>Low</span>
+          </div>
+          <span class="map-attribution">Map tiles © OpenStreetMap contributors</span>
+        </div>
+      </article>
+
+      {% if page == 'command' %}
+      <aside class="side-stack">
+        <article class="panel assistant-panel">
+          <div class="panel-heading"><div><p class="eyebrow">INCIDENT BRIEF</p><h2>AI assistant</h2></div><span class="label-chip" id="ai-status-chip">No incident selected</span></div>
+          <div class="incident-brief" aria-live="polite">
+            <div class="brief-title"><span id="ai-disaster">Select an incident</span><span id="ai-severity" class="severity-badge neutral">—</span></div>
+            <dl class="brief-details">
+              <div><dt>Location</dt><dd id="ai-location">—</dd></div>
+              <div><dt>Assessment</dt><dd id="ai-reasoning">Incident details will appear here.</dd></div>
+              <div><dt>Priority tasks</dt><dd id="ai-recommendation">—</dd></div>
+              <div><dt>Confidence</dt><dd id="ai-confidence">—</dd></div>
+            </dl>
+          </div>
+          <div id="chat-area" class="chat-area" aria-live="polite">
+            <p class="chat-note">Select an incident marker to ask a question. AI responses require a Groq API key and should be checked against official guidance.</p>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label class="sr-only" for="user-message">Ask about the selected incident</label>
+            <input id="user-message" type="text" placeholder="Ask about this incident" autocomplete="off">
+            <button class="button button-primary" id="send-btn" type="submit">Send</button>
+          </form>
+          <p class="helper-text">AI generated responses are informational and may be incomplete.</p>
+        </article>
+
+        <article class="panel allocator-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RESOURCE ALLOCATOR</p><h2>Deployment planning</h2></div><span class="label-chip muted">Simulation</span></div>
+          <p class="panel-copy">Inventory and dispatch are not connected. Review suggested priorities, then confirm availability directly with local agencies.</p>
+          <div class="allocator-summary" id="allocator-summary"><span class="empty-mark">—</span><span>Select an incident to load planning context</span></div>
+          <button id="prepare-allocation" class="button button-secondary full-width" type="button" disabled>Prepare demo allocation</button>
+          <p id="allocation-feedback" class="helper-text" aria-live="polite">No dispatch will be sent from this prototype.</p>
+        </article>
+      </aside>
+      {% else %}
+      <aside class="panel incident-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PRIORITY QUEUE</p><h2>Incidents by severity</h2></div><span class="count-chip" id="incident-count">0</span></div>
+        <div class="filter-row" role="group" aria-label="Filter incidents by severity">
+          <button class="filter-chip active" data-filter="All" type="button">All</button>
+          <button class="filter-chip" data-filter="Critical" type="button">Critical</button>
+          <button class="filter-chip" data-filter="High" type="button">High</button>
+          <button class="filter-chip" data-filter="Moderate" type="button">Moderate</button>
+          <button class="filter-chip" data-filter="Low" type="button">Low</button>
+        </div>
+        <div id="incident-list" class="incident-list" aria-live="polite"><p class="empty-state">Loading incident records…</p></div>
+        <p class="helper-text">Bundled records are demonstrations. Confirm current conditions with official sources.</p>
+      </aside>
+      {% endif %}
+    </section>
+
+    {% if page == 'operations' %}
+    <section class="operations-grid" aria-label="Evacuation and resource details">
+      <article class="panel details-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ROUTE STATUS</p><h2>Evacuation guidance</h2></div><span class="label-chip warning" id="route-status">Unverified</span></div>
+        <div class="selected-incident-line"><span class="field-label">Selected incident</span><strong id="ops-selected">Choose an incident from the queue or map</strong></div>
+        <div class="route-callout"><span class="callout-icon" aria-hidden="true">!</span><div><strong>No verified route data is connected</strong><p>Live shelter locations, road closures, capacities, and safe routes must be confirmed with local authorities.</p></div></div>
+        <div class="evacuation-fields">
+          <div><span class="field-label">Shelter locations</span><strong id="zoneA">Not verified</strong></div>
+          <div><span class="field-label">Capacity</span><strong id="capacity">Not connected</strong></div>
+          <div class="wide"><span class="field-label">Route</span><strong id="route">No verified evacuation route available.</strong></div>
+        </div>
+      </article>
+      <article class="panel resources-panel">
+        <div class="panel-heading"><div><p class="eyebrow">RESOURCE READINESS</p><h2>Available resources</h2></div><span class="label-chip warning">Not connected</span></div>
+        <p class="panel-copy">This prototype has no live agency inventory feed. Availability is unknown; no counts are estimated.</p>
+        <div class="resource-grid">
+          <div class="resource-item"><span class="resource-icon medical">MED</span><div><strong>Medical</strong><small id="hospital-status">Availability unknown</small></div></div>
+          <div class="resource-item"><span class="resource-icon transport">EMS</span><div><strong>Ambulance</strong><small id="ambulance-status">Availability unknown</small></div></div>
+          <div class="resource-item"><span class="resource-icon fire">FIRE</span><div><strong>Fire &amp; rescue</strong><small id="fire-status">Availability unknown</small></div></div>
+          <div class="resource-item"><span class="resource-icon police">OPS</span><div><strong>Police</strong><small id="police-status">Availability unknown</small></div></div>
+        </div>
+        <div class="resource-advice"><span class="field-label">Coordination note</span><p id="resource-ai">Confirm staffing and capacity directly with the responsible local agencies.</p></div>
+      </article>
+    </section>
+    {% endif %}
+
+    <footer class="page-footer"><span>Operational decisions should follow official emergency guidance.</span><span>Demonstration build · Verify all incident information</span></footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="{{ url_for('static', filename='map.js') }}"></script>
+</body>
+</html>
